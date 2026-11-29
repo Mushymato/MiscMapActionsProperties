@@ -506,6 +506,45 @@ internal sealed class PanoramaBackground(GameLocation location) : Background(loc
                 tas.draw(b);
         }
     }
+
+    public void DrawWorld(SpriteBatch b)
+    {
+        if (Game1.eventUp && !FullView && Game1.currentLocation?.map is xTile.Map map && map.Layers.Count > 0)
+        {
+            // Game1.DrawWorld does not deal with boxes in events so gotta draw them boxes ourselves.
+            // ending and opening batch here to avoid sort nonsense
+            b.Draw(
+                Game1.fadeToBlackRect,
+                new Rectangle(0, 0, -Game1.viewport.X, Game1.graphics.GraphicsDevice.Viewport.Height),
+                Color.Black
+            );
+            b.Draw(
+                Game1.fadeToBlackRect,
+                new Rectangle(
+                    -Game1.viewport.X + map.Layers[0].LayerWidth * 64,
+                    0,
+                    Game1.graphics.GraphicsDevice.Viewport.Width - (-Game1.viewport.X + map.Layers[0].LayerWidth * 64),
+                    Game1.graphics.GraphicsDevice.Viewport.Height
+                ),
+                Color.Black
+            );
+            b.Draw(
+                Game1.fadeToBlackRect,
+                new Rectangle(0, 0, Game1.graphics.GraphicsDevice.Viewport.Width, -Game1.viewport.Y),
+                Color.Black
+            );
+            b.Draw(
+                Game1.fadeToBlackRect,
+                new Rectangle(
+                    0,
+                    -Game1.viewport.Y + map.Layers[0].LayerHeight * 64,
+                    Game1.graphics.GraphicsDevice.Viewport.Width,
+                    Game1.graphics.GraphicsDevice.Viewport.Height - (-Game1.viewport.Y + map.Layers[0].LayerHeight * 64)
+                ),
+                Color.Black
+            );
+        }
+    }
 }
 
 /// <summary>
@@ -560,6 +599,13 @@ internal static class Panorama
             if (Game1.background is PanoramaBackground panorama)
             {
                 panorama.DrawAboveAlwaysFront(e.SpriteBatch);
+            }
+        }
+        else if (e.Step == StardewValley.Mods.RenderSteps.World)
+        {
+            if (Game1.background is PanoramaBackground panorama)
+            {
+                panorama.DrawWorld(e.SpriteBatch);
             }
         }
     }

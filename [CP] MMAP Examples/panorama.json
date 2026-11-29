@@ -63,6 +63,18 @@
         }
       }
     },
+    {
+      "Action": "Load",
+      "Target": "Data/Events/{{ModId}}_PanoramaSmall",
+      "FromFile": "assets/blank.json"
+    },
+    {
+      "Action": "EditData",
+      "Target": "Data/Events/{{ModId}}_PanoramaSmall",
+      "Entries": {
+        "{{ModId}}_tst/": "Overcast/16 13/farmer 5 5 0/skippable/pause 5000/end"
+      }
+    },
     // a panorama that bonches you
     {
       "Action": "EditData",
