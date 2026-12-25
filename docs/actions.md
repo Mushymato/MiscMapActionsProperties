@@ -134,7 +134,10 @@ Also available as: `mushymato.MMAP_MagicWrpBuildingOut [X Y]` (does the biiiiu a
     - 2: Down
     - 3: Left
     - -1: Keep original direction
-- If `fadeToBlack` is false, teleport the player without doing normal warp fade to black, this also does not trigger any on warp effects.'
+- `fadeToBlack` accepts either true/false or a float number value
+    - true: do the default fade to black. Equivalent to 0.02.
+    - false: teleport the player without doing normal warp fade to black, this also does not trigger any on warp effects. Equivalent to 0.
+    - number: accepts value between 0 and 1, controls speed of fade to black and then back to clear effect.
 - If `relative` is true, move the player relative to the originating position. For map `Action` and `TouchAction`, this is the tile that supplied the action, for `TriggerAction`, this is the player's tile.
 - If `audioCue` is given, play that sound on warp.
 
